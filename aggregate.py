@@ -1,3 +1,9 @@
+# Reflection Questions:
+# 1. I think my charts clearly show their main findings through their titles, labels, and chart types. They make it easy to compare revenue and understand the trends in the data.
+# 2a. Chart 1 – Revenue by Region: The South region drove $605,454.95 in revenue, which was approximately 60.8% above the average regional revenue of $470,758.98.
+# 2b. Chart 2 – Monthly Revenue: December generated $199,684.11 in revenue, which was approximately 26.5% above the average monthly revenue of $157,883.43.
+# 2c. Chart 3 – Order Distribution: The average order revenue was $409.32, compared to a median of $144.99. This shows that a smaller number of high-value orders increased the average.
+# 3. The most difficult part of this lab was understanding how to group and aggregate the data and then turn the results into charts. I also had to learn how to use different visualization libraries, including Matplotlib and Seaborn. Overall, this lab helped me become more comfortable working with data, identifying important findings, and presenting them visually. I think the capstone will be easier now that I have practiced this process.
 
 import pandas as pd
 import matplotlib.pyplot as plt
