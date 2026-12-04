@@ -5,6 +5,8 @@ import seaborn as sns
 
 # EXERCISE 1
 
+# Business Question:Which region generates the highest total revenue?
+
 
 df = pd.read_csv("data/clean_sales.csv")
 
@@ -48,7 +50,7 @@ plt.show()
 
 # EXERCISE 2
 
-
+# Business Question: Which months generate the most and least revenue?
 df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
 
 
@@ -101,7 +103,7 @@ plt.show()
 
 # EXERCISE 3
 
-
+# Business Question: How are individual order revenues distributed?
 mean_order = df["revenue"].mean()
 median_order = df["revenue"].median()
 
@@ -129,7 +131,7 @@ plt.show()
 
 # EXERCISE 4
 
-# Question: What category makes the most money out of all of them?
+# Business Question: What category makes the most money out of all of them?
 
 
 category_revenue = df.groupby("product_category")["revenue"].sum().reset_index()
@@ -173,6 +175,7 @@ plt.show()
 
 # EXERCISE 5
 
+# Business Question: Which product category generates the highest total revenue?
 plt.figure(figsize=(9, 5))
 
 sns.barplot(
@@ -189,3 +192,23 @@ plt.ylabel("Total Revenue ($)")
 plt.tight_layout()
 plt.savefig("charts/q5_seaborn.png")
 plt.show()
+
+# EXERCISE 6
+
+# Business Question: Which region generates the highest total revenue?
+
+region_stats = df.groupby("region").agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("order_id", "nunique")
+).reset_index()
+
+region_stats["average_order_value"] = (
+    region_stats["total_revenue"] / region_stats["order_count"]
+)
+
+print("\nExercise 6: Revenue and Orders by Region")
+print(region_stats)
+
+# South had the most orders with 1,465 and the highest total revenue.
+# North had the highest average order value at $453.99.
+# East had the lowest average order value at $343.55.
