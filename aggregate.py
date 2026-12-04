@@ -1,0 +1,171 @@
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# EXERCISE 1
+
+
+df = pd.read_csv("data/clean_sales.csv")
+
+
+revenue_by_region = df.groupby("region")["revenue"].sum().reset_index()
+
+
+revenue_by_region = revenue_by_region.sort_values("revenue", ascending=False)
+
+
+print("TOTAL REVENUE BY REGION:")
+print(revenue_by_region)
+
+
+top_region = revenue_by_region.iloc[0]
+
+print(
+    f"{top_region['region']} generated "
+    f"${top_region['revenue']:,.2f} in revenue, "
+    "the highest of all regions."
+)
+
+
+plt.figure(figsize=(9, 5))
+plt.bar(
+    revenue_by_region["region"],
+    revenue_by_region["revenue"],
+    color="steelblue"
+)
+
+plt.title("Total Revenue by Region")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+
+plt.tight_layout()
+
+
+plt.savefig("charts/q1_revenue_by_region.png")
+
+plt.show()
+
+# EXERCISE 2
+
+
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+
+
+df["month"] = df["order_date"].dt.month
+
+
+monthly_revenue = df.groupby("month")["revenue"].sum()
+
+
+monthly_revenue = monthly_revenue.reindex(range(1, 13), fill_value=0)
+
+
+average_revenue = monthly_revenue.mean()
+peak_month = monthly_revenue.idxmax()
+peak_revenue = monthly_revenue.max()
+
+
+percentage_above = ((peak_revenue - average_revenue) / average_revenue) * 100
+
+
+print("\nMONTHLY REVENUE:")
+print(monthly_revenue)
+
+print(
+    f"Month {peak_month} had the highest revenue "
+    f"at ${peak_revenue:,.2f}, which is "
+    f"{percentage_above:.2f}% above the monthly average."
+)
+
+
+plt.figure(figsize=(10, 5))
+plt.plot(
+    range(1, 13),
+    monthly_revenue,
+    marker="o",
+    linestyle="-"
+)
+
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(range(1, 13))
+
+plt.tight_layout()
+
+
+plt.savefig("charts/q2_monthly_trend.png")
+
+plt.show()
+
+# EXERCISE 3
+
+
+mean_order = df["revenue"].mean()
+median_order = df["revenue"].median()
+
+
+print("\nORDER SIZE DISTRIBUTION:")
+print(f"Mean order size: ${mean_order:,.2f}")
+print(f"Median order size: ${median_order:,.2f}")
+
+
+plt.figure(figsize=(9, 5))
+
+plt.hist(df["revenue"], bins=20, edgecolor="black")
+
+plt.title("Distribution of Order Sizes")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+
+plt.tight_layout()
+
+# Save chart
+plt.savefig("charts/q3_order_distribution.png")
+
+plt.show()
+
+
+# EXERCISE 4
+
+# Question: What category makes the most money out of all of them?
+
+
+category_revenue = df.groupby("product_category")["revenue"].sum().reset_index()
+
+
+category_revenue = category_revenue.sort_values("revenue", ascending=False)
+
+
+print("\nTOTAL REVENUE BY PRODUCT CATEGORY:")
+print(category_revenue)
+
+
+top_category = category_revenue.iloc[0]
+
+print(
+    f"{top_category['product_category']} generated "
+    f"${top_category['revenue']:,.2f} in revenue, "
+    "the highest of all categories."
+)
+
+# A bar chart is appropriate because it makes comparing total revenue across different product categories easy.
+
+plt.figure(figsize=(10, 5))
+
+plt.bar(
+    category_revenue["product_category"],
+    category_revenue["revenue"],
+    color="steelblue"
+)
+
+plt.title("Total Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Total Revenue ($)")
+
+plt.tight_layout()
+
+
+plt.savefig("charts/q4_custom.png")
+
+plt.show()
